@@ -33,5 +33,4 @@ public class testController {
 		res.put("status", "accept");
 		return res;
 	}
-	
 }
