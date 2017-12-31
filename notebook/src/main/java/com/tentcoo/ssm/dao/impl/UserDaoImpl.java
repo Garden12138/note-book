@@ -27,6 +27,12 @@ public class UserDaoImpl implements UserDao{
 	}
 
 	@Override
+	public UserEntity findUserById(String userId) {
+		// TODO Auto-generated method stub
+		return sqlSessionTemplate.selectOne("UserDao.findUserById", userId);
+	}
+	
+	@Override
 	public void updateUser(UserEntity user) {
 		// TODO Auto-generated method stub
 		sqlSessionTemplate.update("UserDao.updateUser", user);

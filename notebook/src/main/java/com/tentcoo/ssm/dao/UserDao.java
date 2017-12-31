@@ -11,5 +11,6 @@ public interface UserDao {
 	
 	public void addUser(UserEntity user);
 	public UserEntity findUserByName(String userName);
+	public UserEntity findUserById(String userId);
 	public void updateUser(UserEntity user);
 }

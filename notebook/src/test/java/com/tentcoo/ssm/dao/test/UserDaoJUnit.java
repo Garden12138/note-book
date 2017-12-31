@@ -38,6 +38,12 @@ public class UserDaoJUnit {
 	}
 	
 	@Test
+	public void findUserByIdTest(){
+		String userId = "8a8b834e60ab5ccc0160ab5ccf820000";
+		System.out.println(userDao.findUserById(userId));
+	}
+	
+	@Test
 	public void updateUserTest(){
 		String userName = "曾佳达";
 		UserEntity user = userDao.findUserByName(userName);

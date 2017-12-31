@@ -17,6 +17,15 @@
             f_user_name = #{userName}
     </select>
     
+    <select id="findUserById" parameterType="String" resultMap="UserEntityMapper">
+        SELECT 
+            f_user_id,f_user_name,f_password,f_auth_id
+        FROM 
+            tb_user
+        WHERE
+            f_user_id = #{userId}
+    </select>
+    
     <update id="updateUser" parameterType="UserEntity">
         UPDATE
             tb_user
