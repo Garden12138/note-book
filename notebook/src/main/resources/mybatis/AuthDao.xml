@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd//mybatis-3-mapper.dtd">
+<mapper namespace="AuthDao">
+    <insert id="addAuth" parameterType="AuthEntity">
+        INSERT INTO 
+            tb_auth(f_auth_id,f_token,f_create_time,f_user_id) 
+        VALUES
+            (#{authId},#{token},#{createTime},#{user.userId});
+    </insert>
+    
+    <select id="findAuthByUserId" parameterType="String" resultMap="AuthEntityMapper">
+        SELECT 
+            f_auth_id,f_token,f_create_time,f_user_id 
+        FROM tb_auth 
+        WHERE f_user_id = #{userId};
+    </select>
+    
+    <update id="updateAuth" parameterType="AuthEntity">
+        UPDATE
+            tb_auth
+        SET
+            f_token = #{token} ,f_create_time = #{createTime}
+        WHERE
+            f_user_id = #{user.userId};
+    </update>
+    
+    <resultMap type="AuthEntity" id="AuthEntityMapper">
+        <id property="authId" column="f_auth_id"/>
+        <result property="token" column="f_token"/>
+        <result property="createTime" column="f_create_time"/>
+        <association property="user" column="f_user_id" javaType="UserEntity" select="UserDao.findUserById" />  
+    </resultMap>
+</mapper>
