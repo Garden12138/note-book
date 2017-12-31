@@ -1,0 +1,36 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd//mybatis-3-mapper.dtd">
+<mapper namespace="UserDao">
+
+    <insert id="addUser" parameterType="UserEntity" >
+        INSERT INTO 
+            tb_user(f_user_id,f_user_name,f_password,f_auth_id)
+        VALUES(#{userId},#{userName},#{password},#{authId}); 
+    </insert>
+    
+    <select id="findUserByName" parameterType="String" resultMap="UserEntityMapper">
+        SELECT 
+            f_user_id,f_user_name,f_password,f_auth_id
+        FROM 
+            tb_user
+        WHERE
+            f_user_name = #{userName}
+    </select>
+    
+    <update id="updateUser" parameterType="UserEntity">
+        UPDATE
+            tb_user
+        SET
+            f_user_name = #{userName},f_password = #{password},f_auth_id = #{authId}
+        WHERE
+            f_user_id = #{userId};
+    </update>
+    
+    <resultMap type="UserEntity" id="UserEntityMapper">
+        <id property="userId" column="f_user_id"/>
+        <result property="userName" column="f_user_name"/>
+        <result property="password" column="f_password"/>
+        <result property="authId" column="f_auth_id"/>
+    </resultMap>
+    
+</mapper>
