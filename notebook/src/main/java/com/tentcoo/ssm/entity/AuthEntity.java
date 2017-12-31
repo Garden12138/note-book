@@ -2,11 +2,14 @@ package com.tentcoo.ssm.entity;
 
 import java.util.Date;
 
+import org.apache.ibatis.type.Alias;
+
 /**
  * 权限实体
  * @author Garden
  * 2017年12月29日
  */
+@Alias("AuthEntity")
 public class AuthEntity {
 	
 	private String authId;

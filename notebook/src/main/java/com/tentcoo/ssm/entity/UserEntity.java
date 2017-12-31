@@ -1,9 +1,13 @@
 package com.tentcoo.ssm.entity;
+
+import org.apache.ibatis.type.Alias;
+
 /**
  * 用户实体
  * @author Garden
  * 2017年12月29日
  */
+@Alias("UserEntity")
 public class UserEntity {
 	
 	private String userId;
