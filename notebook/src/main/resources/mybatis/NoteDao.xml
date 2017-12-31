@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd//mybatis-3-mapper.dtd">
+<mapper namespace="NoteDao">
+    <insert id="addNote" parameterType="NoteEntity">
+        INSERT INTO 
+            tb_note(f_note_id,f_note_title,f_note_content,f_note_create_time,f_is_draft,f_user_id) 
+        VALUES
+            (#{noteId},#{noteTitle},#{noteContent},#{noteCreateTime},#{isDraft},#{user.userId});
+    </insert>
+    
+    <select id="findNoteById" parameterType="String" resultMap="NoteEntityMapper">
+        SELECT 
+            f_note_id,f_note_title,f_note_content,f_note_create_time,f_is_draft,f_user_id
+        FROM 
+            tb_note 
+        WHERE 
+            f_note_id = #{noteId};
+    </select>
+    
+    <select id="findNoteList" parameterType="java.util.Map" resultMap="NoteEntityMapper">
+        SELECT 
+            f_note_id,f_note_title,f_note_content,f_note_create_time,f_is_draft,f_user_id
+        FROM 
+            tb_note 
+        WHERE 
+            f_user_id = #{user.userId}
+        AND
+            f_is_draft = #{isDraft};
+    </select>
+    
+    <update id="updateNote" parameterType="NoteEntity">
+        UPDATE 
+            tb_note
+        SET
+            f_note_title = #{noteTitle},
+            f_note_content = #{noteContent},
+            f_note_create_time = #{noteCreateTime},
+            f_is_draft = #{isDraft}
+    </update>
+    
+    <resultMap type="NoteEntity" id="NoteEntityMapper">
+        <id property="noteId" column="f_note_id"/>
+        <result property="noteTitle" column="f_note_title"/>
+        <result property="noteContent" column="f_note_content"/>
+        <result property="noteCreateTime" column="f_note_create_time"/>
+        <result property="isDraft" column="f_is_draft"/>
+        <association property="user" column="f_user_id" javaType="UserEntity" select="UserDao.findUserById"></association>
+    </resultMap>
+</mapper>
