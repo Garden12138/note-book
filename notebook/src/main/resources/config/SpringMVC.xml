@@ -18,6 +18,8 @@
 	<context:component-scan base-package="com.tentcoo.ssm.controller"/>
 	<!-- 业务逻辑层扫描 -->
 	<context:component-scan base-package="com.tentcoo.ssm.service" />
+	<!-- 工具包扫描 -->
+	<context:component-scan base-package="com.tentcoo.ssm.utils" />
 	<!-- 数据库访问层扫描 -->
 	<context:component-scan base-package="com.tentcoo.ssm.dao" />
 	<!-- MyBatis 框架支撑插件 -->
