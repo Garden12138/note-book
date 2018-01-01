@@ -4,6 +4,8 @@ import java.util.Date;
 
 import org.apache.ibatis.type.Alias;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 /**
  * 笔记实体
  * @author Garden
@@ -17,6 +19,7 @@ public class NoteEntity {
 	private String noteContent;
 	private Date noteCreateTime;
 	private boolean isDraft;
+	@JsonIgnore
 	private UserEntity user;
 	public NoteEntity() {
 		super();

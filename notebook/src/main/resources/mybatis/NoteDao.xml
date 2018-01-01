@@ -37,6 +37,8 @@
             f_note_content = #{noteContent},
             f_note_create_time = #{noteCreateTime},
             f_is_draft = #{isDraft}
+        WHERE
+            f_note_id = #{noteId}
     </update>
     
     <resultMap type="NoteEntity" id="NoteEntityMapper">
