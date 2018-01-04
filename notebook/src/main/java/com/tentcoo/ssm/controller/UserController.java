@@ -1,6 +1,7 @@
 package com.tentcoo.ssm.controller;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import javax.annotation.Resource;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.tentcoo.ssm.entity.NoteEntity;
 import com.tentcoo.ssm.request.param.AddNoteParam;
 import com.tentcoo.ssm.request.param.EditNoteParam;
 import com.tentcoo.ssm.request.param.RegisterAndDisplayLoginParam;
@@ -148,7 +150,8 @@ public class UserController {
 		if("error".equals(jugleResult.get("status"))){
 			return jugleResult;
 		}
-		jugleResult.put("list", noteService.getNoteList(userName, isDraft));
+		List<NoteEntity> noteList = noteService.getNoteList(userName, isDraft);
+		jugleResult.put("noteList", noteList);
 		return jugleResult;
 	}
 	

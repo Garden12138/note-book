@@ -108,6 +108,11 @@ public class JugleRequestParam {
 			res.put("message", "笔记或草稿的用户名为空");
 			return res;
 		}
+		if(!"true".equals(param.getIsDraft()) && !"false".equals(param.getIsDraft())){
+			res.put("status", "error");
+			res.put("message", "笔记或草稿的标识不是true或者false");
+			return res;
+		}
 		res.put("status", "accept");
 		return res;
 	}
@@ -128,6 +133,11 @@ public class JugleRequestParam {
 		if(null == isDraft || "".equals(isDraft)){
 			res.put("status", "error");
 			res.put("message", "笔记或草稿的标识为空");
+			return res;
+		}
+		if(!"true".equals(isDraft) && !"false".equals(isDraft)){
+			res.put("status", "error");
+			res.put("message", "笔记或草稿的标识不是true或者false");
 			return res;
 		}
 		res.put("status", "accept");
@@ -154,6 +164,11 @@ public class JugleRequestParam {
 		if(null == param.getIsDraft() || "".equals(param.getIsDraft())){
 			res.put("status", "error");
 			res.put("message", "笔记或草稿标识为空");
+			return res;
+		}
+		if(!"true".equals(param.getIsDraft()) && !"false".equals(param.getIsDraft())){
+			res.put("status", "error");
+			res.put("message", "笔记或草稿的标识不是true或者false");
 			return res;
 		}
 		res.put("status", "accept");

@@ -5,6 +5,9 @@ import java.util.Date;
 import org.apache.ibatis.type.Alias;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
 /**
  * 笔记实体
@@ -12,6 +15,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
  * 2017年12月29日
  */
 @Alias("NoteEntity")
+@JsonIgnoreProperties(value = {"handler"})
 public class NoteEntity {
 	
 	private String noteId;
