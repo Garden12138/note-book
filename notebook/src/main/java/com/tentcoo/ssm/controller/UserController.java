@@ -172,4 +172,9 @@ public class UserController {
 		}
 		return noteService.editNote(param);
 	}
+	
+	@RequestMapping(value = "notebook.html")
+	public String getNoteBookPage(){
+		return "notebook";
+	}
 }
